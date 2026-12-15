@@ -1,0 +1,244 @@
+# Built with EasyBuild version 5.4.1 on 2026-12-15_19-24-39
+easyblock = 'EB_Amber'
+
+name = 'AmberTools'
+local_ambertools_ver = 26
+# Patch levels from http://ambermd.org/AmberPatches.php and http://ambermd.org/ATPatches.php
+patchlevels = (5, 6)  # (AmberTools, Amber)
+version = '%s.%s' % (local_ambertools_ver, patchlevels[0])
+
+homepage = "https://ambermd.org/AmberTools.php"
+description = """AmberTools consists of several independently developed packages that work well by themselves,
+ and with Amber itself. The suite can also be used to carry out complete molecular dynamics simulations,
+ with either explicit water or generalized Born solvent models."""
+
+toolchain = {'name': 'gofb', 'version': '2026'}
+toolchainopts = {'usempi': True, 'openmp': True}
+
+# download requires registration
+local_download_credentials = '?Name=Easybuild&Institution=Easybuild&City=Internet&State=Other&Country=Belgium'
+source_urls = ['https://ambermd.org/cgi-bin/AmberTools%s-get.pl' % local_ambertools_ver]
+sources = [{
+    'download_filename': local_download_credentials,
+    'filename': 'AmberTools%s.tar.bz2' % local_ambertools_ver,
+     },
+     {
+     'filename': 'requirements-26.5.txt',
+     'extract_cmd': 'cp %s . #',
+     },
+]
+patches = [
+    'AmberTools-20_cmake-locate-netcdf.patch',
+    'AmberTools-20_fix_missing_MPI_LIBRARY_error.patch',
+    'AmberTools-20_fix_xblas_missing_make_dependency.patch',
+    'AmberTools-21_CMake-FlexiBLAS.patch',
+    'AmberTools-21_fix_incorrect_dvout_call.patch',
+    'AmberTools-21_fix_potential_use_before_init.patch',
+    'AmberTools-21_fix_rism_argument_mismatch.patch',
+    'AmberTools-21_fix_xray_fftpack_arg_mismatch.patch',
+    'AmberTools-25_fix_test_missing_dirs.patch',
+    'AmberTools-25_Cmake-PythonBuildConfig.patch',
+    'AmberTools-25_Makefile-pip.patch',
+    'AmberTools-25_CMakeLists-pytraj.patch',
+    'AmberTools-26_Sander-CMakeLists-pip.patch',
+    'AmberTools-25_fix-boost.patch',
+    'AmberTools-25_fix-sander-numpy.patch',
+    'AmberTools-26_recythonize-pytraj.patch',
+    'AmberTools-26_skip-nonportable-tests.patch',
+    'AmberTools-26_do-not-clean-QUICK-compiler-flags.patch',
+    'AmberTools-26.5_fix-pytraj-install-PYTHONPATH.patch',
+    'AmberTools-26_fix-cpptraj-gzip-test.patch',
+    'AmberTools-26_ignore-portability-test-differences.patch',
+    'AmberTools-26_limit-pymemembed-test-threads.patch',
+    'AmberTools-26_fix-bundled-Python-requirements.patch',
+]
+checksums = [
+    {'AmberTools26.tar.bz2': '5d46eef3c2bb7d5bf9e8c0c38add34406ea67e3f0e4097ac9d11d8a544538c9c'},
+    {'requirements-26.5.txt': 'd2dc89f03a376372e1fb98a2e783a51e41148be27cc0f9f22cb56eb8f65000c3'},
+    {'AmberTools-20_cmake-locate-netcdf.patch': '473e07c53b6f641d96d333974a6af2e03413fecef79f879d3fdecf7fecaab4d0'},
+    {'AmberTools-20_fix_missing_MPI_LIBRARY_error.patch':
+     '0b89a0624167bc23876bcdefcb1055f591e38e3bd559a71d5749e342bd311acc'},
+    {'AmberTools-20_fix_xblas_missing_make_dependency.patch':
+     'ff25e91fdc72347a778c3837b581e174d6a8c71efa5b46e11391b18bca84fd65'},
+    {'AmberTools-21_CMake-FlexiBLAS.patch': '9543812c24c4b7842f64f1f8abaf2c92b5c4c0fadcdbd9811e76b81a778f0d36'},
+    {'AmberTools-21_fix_incorrect_dvout_call.patch':
+     '1054d4007f5c79126a41582e1e80514267cf406416ed6c471574cd708b16319b'},
+    {'AmberTools-21_fix_potential_use_before_init.patch':
+     '377e645b5bd2c91ebb4d0b6fbca0407a94289e5ddc5b1e7ed0cb0b0724ad2139'},
+    {'AmberTools-21_fix_rism_argument_mismatch.patch':
+     '14255e5739cec39303df570f06820c7532f7395e1b73b1e4104377984e2c9fc1'},
+    {'AmberTools-21_fix_xray_fftpack_arg_mismatch.patch':
+     '99c954e693659efc2a1d121f91510f56408006f0751d91595f45a34b03364e2f'},
+    {'AmberTools-25_fix_test_missing_dirs.patch': '1c4c44cb012b625933781e9811f1657d5ddfd14cfbf4894bb1f767995eadc3b6'},
+    {'AmberTools-25_Cmake-PythonBuildConfig.patch': '5d444bb751379c578ff36d61db93e2f3a497b9b34e86e6c4e79725646b2a0979'},
+    {'AmberTools-25_Makefile-pip.patch': '2840a010a3a5532f6875a0027668c1bb49a9fdc584a24804c1b74357aa669ef2'},
+    {'AmberTools-25_CMakeLists-pytraj.patch': '7aae1bb5669192734db0a43de87056931e749b93b23790e4899bc87438c46159'},
+    {'AmberTools-26_Sander-CMakeLists-pip.patch': 'a1904e741bd63f0e2b7af273ec1c7a218411d1b67161267eb522833bd3859788'},
+    {'AmberTools-25_fix-boost.patch': 'f4ccf7dedb5aa5b289ad5f69f3c1dc808c3fcc226d7118eaba40b108688e37cc'},
+    {'AmberTools-25_fix-sander-numpy.patch': '82b875153927b8a0977022d608bbf51513ea936384f3059ecd41a37dfb004d5e'},
+    {'AmberTools-26_recythonize-pytraj.patch': '45cc8acbe61a2cc06d759972174ebca046bb174f422e76eb05a93788af41e8a2'},
+    {'AmberTools-26_skip-nonportable-tests.patch': '4d8d78d715ad89c5fc5c92300b1d5399720cf1093d4c481ed2e086645127af83'},
+    {'AmberTools-26_do-not-clean-QUICK-compiler-flags.patch':
+     '42ff0f9ab60e87cdffaddc89038a12ee8e568eb8a0e33ca043c009e5f9bb3588'},
+    {'AmberTools-26.5_fix-pytraj-install-PYTHONPATH.patch':
+     '252396a309c5d730aefc70fd37d211fd84a8e14c40a1e18c1e411fec849ebea2'},
+    {'AmberTools-26_fix-cpptraj-gzip-test.patch': 'd80bff19ad32d7a1c9011299751c33285afc704632e0915f84d7fc86887bfa3d'},
+    {'AmberTools-26_ignore-portability-test-differences.patch':
+     '09dcb3c4b0c2219b7c1038272718cb2c07e832670b8dec2ead6eca15d33a7fa0'},
+    {'AmberTools-26_limit-pymemembed-test-threads.patch':
+     '4a89a7c6d7a36278650282f8e5d7aa6974cf9790b2b944cdfe065fcbfc68bf9c'},
+    {'AmberTools-26_fix-bundled-Python-requirements.patch':
+     'fb31b4bbcdf7f9da883495fb43c0c0ba2c5e57e3847bf891c5dfbfd8a7877a59'},
+]
+
+builddependencies = [
+    ('CMake', '4.4.2'),
+    ('Bison', '3.8.2'),
+    ('flex', '2.6.4'),
+    ('make', '4.4.1'),
+    ('Cython', '3.3.0'),
+]
+
+dependencies = [
+    ('zlib', '2.3.3'),
+    ('bzip2', '1.0.8'),
+    ('SciPy-Stack', '2026b'),  # mpi4py required for MMPBSA
+    ('Perl', '5.44.0'),
+    ('Boost', '1.92.0'),
+    ('libreadline', '8.3'),
+    ('netCDF', '4.10.1'),
+    ('netCDF-Fortran', '4.6.4'),
+    ('PnetCDF', '1.15.1'),
+    ('Tkinter', '3.14.3'),
+    ('X11', '20260518'),
+    ('FFTW.MPI', '3.3.11'),
+    ('mpi4py', '4.1.2'),
+    ('PLUMED', '2.10.2'),
+    ('NLopt', '2.11.0'),
+    ('arpack-ng', '3.9.1'),
+]
+
+multi_deps = {"Python": ["3.14", "3.15"]}
+
+# Avoid requiring the separate Boost.System library in the AmberTools and QUICK CMake configurations
+preconfigopts = "sed -i 's/Boost COMPONENTS thread system/Boost COMPONENTS thread/' "
+preconfigopts += "../cmake/3rdPartyTools.cmake "
+preconfigopts += "../AmberTools/src/quick/cmake/3rdPartyTools.cmake && "
+
+# Can't pass --inside-cmake to newer pip (to pass on to setup.py)
+preconfigopts += 'sed -i "s/arg == \\\'--inside-cmake\\\'/True/" ../AmberTools/src/{PyPE_RESP,packmol_memgen}/setup.py && '
+preconfigopts += 'sed -i "s/ --inside-cmake//" ../AmberTools/src/packmol_memgen/CMakeLists.txt && '
+
+# This setup.py calls "pip install": no way!
+preconfigopts += 'sed -i "s/subprocess.check_call(.*pip.*install.*//" ../AmberTools/src/PyPE_RESP/setup.py && '
+
+# Replace Amber's hard-coded -O3 with -O2 to match EasyBuild and improve numerical reproducibility
+preconfigopts += "sed -i 's/-O3/-O2/g' "
+preconfigopts += "../cmake/CompilerFlags.cmake && "
+
+preconfigopts += 'pip install -r ../requirements-26.5.txt --prefix=%(installdir)s/ --no-deps --no-index && '
+
+# Remove the obsolete NumPy <2 upper bound from the FE-toolkit packages
+_fe_toolkit_path = "%(builddir)s/%(name)s/src/fe-toolkit/"
+_setup_path = "/src/python/setup.py"
+_fe_toolkit_pkgs = ['edgembar', 'fetkutils', 'ndfes']
+prebuildopts = """sed -i "/'numpy<2',/d" """
+for _pkg in _fe_toolkit_pkgs:
+    prebuildopts += f"{_fe_toolkit_path}{_pkg}{_setup_path} "
+prebuildopts += '&& '
+
+# Fix py3.14 compatibility -  ValueError: argument groups cannot be nested
+prebuildopts += (
+    'sed -i '
+    r"'s/group.add_argument_group(/parser.add_argument_group(/g' "
+    '../AmberTools/src/mmpbsa_py/MMPBSA_mods/commandlineparser.py && '
+)
+
+configopts =  ' -DBUILD_QUICK=TRUE '    
+configopts += ' -DINSTALL_TESTS=TRUE'  #=> removed by EasyBlock
+
+installopts = '&& pip install -r ../requirements-26.5.txt --prefix=%(installdir)s/ --no-deps --no-index'
+# workaround pip not installing .so files
+installopts += '&& rm -rf %(installdir)s/lib/python%(pyshortver)s/site-packages/pytraj'
+installopts += '&& P=%(pyshortver)s'
+installopts += '&& cp -rp ../easybuild_obj/AmberTools/src/pytraj/CMakeFiles/python-build/lib.linux-x86_64-cpython-${P/./}/pytraj'
+installopts += ' %(installdir)s/lib/python%(pyshortver)s/site-packages/pytraj'
+
+postinstallcmds = [
+    ' '.join([
+        '/cvmfs/soft.computecanada.ca/easybuild/bin/setrpaths.sh',
+        '--path %(installdir)s/',
+        '--any_interpreter',
+        '--add_origin',
+        '--add_path %(installdir)s/lib',
+    ]),
+]
+
+enhance_sanity_check = True
+sanity_check_commands = [
+    "sander --version",
+    "sander.MPI --version",
+    "cpptraj -h >/dev/null",
+    "tleap -h >/dev/null",
+    "antechamber -h >/dev/null",
+    "MMPBSA.py -h >/dev/null",
+    "packmol-memgen -h >/dev/null",
+    "parmed -h >/dev/null",
+    "pdb4amber -h >/dev/null",
+    "command -v quick >/dev/null",
+    "command -v quick.MPI >/dev/null",
+    "python -s -c 'import parmed'",
+    "python -s -c 'import pdb4amber'",
+    "python -s -c 'import pymsmt'",
+    "python -s -c 'import pytraj'",
+    "python -s -c 'import sander'",
+    "python -s -c 'import edgembar'",
+    "python -s -c 'import fetkutils'",
+    "python -s -c 'import ndfes'",
+    "python -s -c 'import packmol_memgen'",
+    "python -s -c 'import proprep'",
+    "python -s -c 'import rismtools'",
+]
+
+# All tests are expected to pass or be skipped
+runtest = True
+
+modextravars = {
+    'AMBERHOME': '%(installdir)s',
+    'QUICK_BASIS': '%(installdir)s/AmberTools/src/quick/basis',
+}
+
+modextrapaths = {
+    'EBPYTHONPREFIXES': [''],
+    'PERL5LIB': ['lib/perl'],
+}
+
+moduleclass = 'chem'
+
+# Build statistics
+buildstats = [{
+    "build_time": 2047.41,
+    "command_line": ['--add-system-to-minimal-toolchains', "--allow-loaded-modules='gentoo'", "--amdgcn-capabilities='gfx942'", "--buildpath='/tmp/ebuser/avx512'", "--bwrap-installpath='/cvmfs/soft.computecanada.ca/easybuild/bwrap'", "--configfiles='/cvmfs/soft.computecanada.ca/easybuild/config.cfg,/cvmfs/soft.computecanada.ca/easybuild/easybuild-computecanada-config/2026/config.cfg'", "--containerpath='/cvmfs/soft.computecanada.ca/easybuild/containers'", "--cuda-compute-capabilities='8.0,9.0,10.0'", '--enforce-checksums', "--env-for-shebang='/cvmfs/soft.computecanada.ca/gentoo/2026/x86-64-v3/usr/bin/env -S'", "--filter-deps='Bison,CMake=:4.3.4],flex,ncurses,libreadline,gzip,bzip2,zlib,binutils,M4,Autoconf,Automake,libtool,Autotools,Szip,libxml2,SQLite=:3.53.3],cURL,Doxygen,expat=:2.8.3],Mesa,libGLU,PCRE,PCRE2,libjpeg-turbo,LibTIFF,libpng,XZ,gettext,X11,pkg-config,pkgconf,libdrm,gperf,FLTK,fontconfig,freetype,GMP,GL2PS,GraphicsMagick,MPFR,libmatheval,Tcl,Tk,libX11,libXft,libXpm,libXext,libXt,make,makedepend,cairo,libiconv,FFmpeg,GLib,FLANN,hwloc=:2.12.2[,numactl,DBus,texinfo,libsndfile,Pango,Lua,FreeImage,zstd,util-linux,file,GTK+,GTK3,libunwind,LAME,NASM,x264,x265,FriBidi,ASSIMP,libarchive,ImageMagick,Ghostscript,Tkinter,libtirpc,Zip,SDL2,GST-plugins-base,libevent,tcsh,time,libedit,libpciaccess,UnZip,Check,OpenSSL,giflib,libwebp,git,libgit2,patchelf,snappy,re2c,double-conversion,HarfBuzz,graphite2,NSS,libffi,json-c,Xerces-C++,OpenEXR,OpenJPEG,Brotli,Highway,Tktable,yaml-cpp=:0.8.0[,fmt,Blosc,libgd,gawk,GLPK,makeinfo,matplotlib,glew,GLM,Z3,freeglut,minizip,imlib2,libheif,libde265,x265,XSD,libnsl,xxd,elfutils,glog,CppHeaderParser,libglvnd,OpenGL,Vulkan,Wayland,gperftools'", "--filter-env-vars='LD_LIBRARY_PATH,LD_PRELOAD'", '--disable-fixed-installdir-naming-scheme', "--hide-deps='icc,ifort,GCCcore'", "--hide-toolchains='GCCcore,iompi,iomkl,gompic'", "--hooks='/cvmfs/soft.computecanada.ca/easybuild/easybuild-computecanada-config/2026/cc_hooks.py'", '--ignore-osdeps', "--include-easyblocks='/cvmfs/soft.computecanada.ca/easybuild/site-packages/custom-easyblocks/2026/easybuild/easyblocks/*/*.py'", "--include-module-naming-schemes='/cvmfs/soft.computecanada.ca/easybuild/easybuild-computecanada-config/SoftCCHierarchicalMNS.py'", "--include-toolchains='/cvmfs/soft.computecanada.ca/easybuild/easybuild-computecanada-config/toolchains/*.py,/cvmfs/soft.computecanada.ca/easybuild/easybuild-computecanada-config/toolchains/compiler/*.py'", "--installpath='/cvmfs/soft.computecanada.ca/easybuild'", "--job-cores='8'", "--job-eb-cmd='srun --mpi=none --ntasks=1 /cvmfs/soft.computecanada.ca/gentoo/2026/x86-64-v3/usr/bin/eb'", '--disable-map-toolchains', '--minimal-toolchains', "--module-naming-scheme='SoftCCHierarchicalMNS'", "--optarch='{\\'NVHPC\\': \\'-march=x86-64-v4\\', \\'Intel\\': \\'-march=x86-64-v4\\', \\'GCC\\': \\'-march=x86-64-v4\\', \\'LLVM\\': \\'-march=x86-64-v4 -mtune=znver5\\', \\'ROCm\\': \\'-march=x86-64-v4 -mtune=znver4\\'}'", "--packagepath='/cvmfs/soft.computecanada.ca/easybuild/packages'", "--parallel='8'", "--prefix='/cvmfs/soft.computecanada.ca/easybuild'", '--recursive-module-unload', "--repository='GitRepository'", "--repositorypath='/cvmfs/soft.computecanada.ca/easybuild/ebfiles_repo_avx512.git,2026'", "--robot-paths='/cvmfs/soft.computecanada.ca/easybuild/site-packages/custom-easyconfigs/easybuild/easyconfigs:/cvmfs/soft.computecanada.ca/easybuild/ebfiles_repo_avx512/2026:/cvmfs/soft.computecanada.ca/easybuild/ebfiles_repo/2026:'", '--disable-rpath', "--sourcepath='/cvmfs/soft.computecanada.ca/easybuild/sources'", "--sourcepath-data='/cvmfs/soft.computecanada.ca/easybuild/sources'", "--subdir-modules='modules/2026'", "--subdir-software='software/2026'", "--subdir-user-modules='.local/easybuild/modules/2026'", "--suffix-modules-path=''", "--sysroot='/cvmfs/soft.computecanada.ca/gentoo/2026/x86-64-v3'", "--testoutput='/shared_tmp/logs/easybuild-build/AmberTools-26.5-gofb-2026'", "--tmp-logdir='/shared_tmp/logs'", '--use-existing-modules', '--verify-easyconfig-filenames', '/cvmfs/soft.computecanada.ca/easybuild/site-packages/custom-easyconfigs/easybuild/easyconfigs/a/AmberTools/AmberTools-26.5-gofb-2026.eb'],
+    "core_count": 8,
+    "cpu_arch": "x86_64",
+    "cpu_arch_name": "sapphirerapids",
+    "cpu_model": "Intel Xeon Processor (SapphireRapids)",
+    "cpu_speed": 2300.0,
+    "cpu_vendor": "Intel",
+    "easybuild-easyblocks_version": "5.4.1",
+    "easybuild-framework_version": "5.4.1",
+    "gcc_version": "Using built-in specs.; COLLECT_GCC=gcc; COLLECT_LTO_WRAPPER=/cvmfs/soft.computecanada.ca/gentoo/2026/x86-64-v3/usr/libexec/gcc/x86_64-pc-linux-gnu/15/lto-wrapper; OFFLOAD_TARGET_NAMES=nvptx-none; OFFLOAD_TARGET_DEFAULT=1; Target: x86_64-pc-linux-gnu; Configured with: /tmp/portage/sys-devel/gcc-15.3.0/work/gcc-15.3.0/configure --host=x86_64-pc-linux-gnu --build=x86_64-pc-linux-gnu --prefix=/cvmfs/soft.computecanada.ca/gentoo/2026/x86-64-v3/usr --bindir=/cvmfs/soft.computecanada.ca/gentoo/2026/x86-64-v3/usr/x86_64-pc-linux-gnu/gcc-bin/15 --includedir=/cvmfs/soft.computecanada.ca/gentoo/2026/x86-64-v3/usr/lib/gcc/x86_64-pc-linux-gnu/15/include --datadir=/cvmfs/soft.computecanada.ca/gentoo/2026/x86-64-v3/usr/share/gcc-data/x86_64-pc-linux-gnu/15 --mandir=/cvmfs/soft.computecanada.ca/gentoo/2026/x86-64-v3/usr/share/gcc-data/x86_64-pc-linux-gnu/15/man --infodir=/cvmfs/soft.computecanada.ca/gentoo/2026/x86-64-v3/usr/share/gcc-data/x86_64-pc-linux-gnu/15/info --with-gxx-include-dir=/cvmfs/soft.computecanada.ca/gentoo/2026/x86-64-v3/usr/lib/gcc/x86_64-pc-linux-gnu/15/include/g++-v15 --disable-silent-rules --disable-dependency-tracking --with-python-dir=/share/gcc-data/x86_64-pc-linux-gnu/15/python --enable-languages=c,c++,fortran,jit --enable-obsolete --enable-secureplt --disable-werror --with-system-zlib --enable-nls --without-included-gettext --disable-libunwind-exceptions --enable-checking=release --with-bugurl=https://bugs.gentoo.org/ --with-pkgversion='Gentoo 15.3.0 p8' --with-gcc-major-version-only --enable-libstdcxx-time --enable-lto --disable-libstdcxx-pch --enable-linker-build-id --disable-libada --enable-shared --enable-threads=posix --with-sysroot=/cvmfs/soft.computecanada.ca/gentoo/2026/x86-64-v3 --with-build-sysroot=/cvmfs/soft.computecanada.ca/gentoo/2026/x86-64-v3 --enable-__cxa_atexit --enable-clocale=gnu --disable-multilib --with-multilib-list=m64 --disable-fixed-point --enable-targets=all --enable-offload-defaulted --enable-offload-targets=nvptx-none --enable-libgomp --disable-libssp --enable-cet --disable-systemtap --disable-valgrind-annotations --disable-vtable-verify --disable-libvtv --with-zstd --with-isl --disable-isl-version-check --enable-host-bind-now --disable-default-ssp --disable-fixincludes --with-gxx-libcxx-include-dir=/cvmfs/soft.computecanada.ca/gentoo/2026/x86-64-v3/usr/include/c++/v1 --enable-host-shared --without-cuda-driver --enable-offload-targets=nvptx-none --with-build-config='bootstrap-lto bootstrap-cet'; Thread model: posix; Supported LTO compression algorithms: zlib zstd; gcc version 15.3.0 (Gentoo 15.3.0 p8) ; ",
+    "glibc_version": "2.43",
+    "hostname": "node4.int.archimedes.c3.ca",
+    "install_size": 3634922881,
+    "modules_tool": ('Lmod', '/cvmfs/soft.computecanada.ca/gentoo/2026/x86-64-v3/usr/share/Lmod/libexec/lmod', '9.4.5'),
+    "os_name": "AlmaLinux",
+    "os_type": "Linux",
+    "os_version": "9.9 (Chartreuse Bobcat)",
+    "platform_name": "x86_64-unknown-linux",
+    "python_version": "3.14.6 (main, Aug 13 2026, 00:27:15) [GCC 15.3.0]",
+    "system_gcc_path": "/cvmfs/soft.computecanada.ca/gentoo/2026/x86-64-v3/usr/x86_64-pc-linux-gnu/gcc-bin/15/gcc",
+    "system_python_path": "/cvmfs/soft.computecanada.ca/easybuild/software/2026/x86-64-v4/Compiler/gcccore/python/3.15.2/bin/python",
+    "timestamp": 1797362673,
+    "total_memory": 30073,
+}]
